@@ -4,9 +4,9 @@ using Shipping.Contracts;
 
 namespace Sales.Features.ReadyToShip
 {
-    public class ShippingLabelCreatedHandler : IHandleMessages<ShippingLabelCreated>
+    public class ShippingLabelCreatedHandler : IHandleMessages<ShippingLabelCreatedEvent>
     {
-        public async Task Handle(ShippingLabelCreated message, IMessageHandlerContext context)
+        public async Task Handle(ShippingLabelCreatedEvent message, IMessageHandlerContext context)
         {
             await context.SendLocal(new ReadyToShipOrderCommand
             {

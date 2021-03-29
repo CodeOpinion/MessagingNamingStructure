@@ -4,11 +4,11 @@ using NServiceBus;
 
 namespace Sales.Features.ReadyToShip
 {
-    public class ReadyToShipHandler : IHandleMessages<ReadyToShipOrderCommand>
+    public class ReadyToShipOrderHandler : IHandleMessages<ReadyToShipOrderCommand>
     {
         private readonly SalesDbContext _dbContext;
 
-        public ReadyToShipHandler(SalesDbContext dbContext)
+        public ReadyToShipOrderHandler(SalesDbContext dbContext)
         {
             _dbContext = dbContext;
         }

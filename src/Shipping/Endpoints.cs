@@ -19,7 +19,7 @@ namespace Shipping
         public static void MapShipping(this RoutingSettings<LearningTransport> routing)
         {
             routing.RouteToEndpoint(
-                assembly: typeof(ShippingLabelCreated).Assembly,
+                assembly: typeof(ShippingLabelCreatedEvent).Assembly,
                 destination: "LooselyCoupledMonolith");
         }
     }

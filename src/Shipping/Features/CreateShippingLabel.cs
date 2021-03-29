@@ -25,7 +25,7 @@ namespace Shipping
             });
             await _dbContext.SaveChangesAsync();
 
-            await context.Publish<ShippingLabelCreated>(created =>
+            await context.Publish<ShippingLabelCreatedEvent>(created =>
             {
                 created.OrderId = message.OrderId;
             });
@@ -40,7 +40,7 @@ namespace Shipping
             });
             await _dbContext.SaveChangesAsync();
 
-            await context.Publish<ShippingLabelCreated>(created =>
+            await context.Publish<ShippingLabelCreatedEvent>(created =>
             {
                 created.OrderId = message.OrderId;
             });

@@ -71,7 +71,7 @@ namespace Sales
         Saga<PlaceOrderSagaData>,
         IAmStartedByMessages<OrderPlaced>,
         IHandleMessages<OrderBilled>,
-        IHandleMessages<ShippingLabelCreated>,
+        IHandleMessages<ShippingLabelCreatedEvent>,
         IHandleMessages<Backordered>,
         IHandleMessages<OrderRefunded>
     {
@@ -80,7 +80,7 @@ namespace Sales
         {
             mapper.ConfigureMapping<OrderPlaced>(message => message.OrderId).ToSaga(sagaData => sagaData.OrderId);
             mapper.ConfigureMapping<OrderBilled>(message => message.OrderId).ToSaga(sagaData => sagaData.OrderId);
-            mapper.ConfigureMapping<ShippingLabelCreated>(message => message.OrderId).ToSaga(sagaData => sagaData.OrderId);
+            mapper.ConfigureMapping<ShippingLabelCreatedEvent>(message => message.OrderId).ToSaga(sagaData => sagaData.OrderId);
             mapper.ConfigureMapping<Backordered>(message => message.OrderId).ToSaga(sagaData => sagaData.OrderId);
             mapper.ConfigureMapping<OrderRefunded>(message => message.OrderId).ToSaga(sagaData => sagaData.OrderId);
         }
@@ -103,7 +103,7 @@ namespace Sales
             });
         }
 
-        public async Task Handle(ShippingLabelCreated message, IMessageHandlerContext context)
+        public async Task Handle(ShippingLabelCreatedEvent message, IMessageHandlerContext context)
         {
             await context.SendLocal(new ReadyToShipOrderCommand
             {

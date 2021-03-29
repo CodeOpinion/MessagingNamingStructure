@@ -3,7 +3,7 @@ using NServiceBus;
 
 namespace Shipping.Contracts
 {
-    public class ShippingLabelCreated : IEvent
+    public class ShippingLabelCreatedEvent : IEvent
     {
         public Guid OrderId { get; set; }
     }
