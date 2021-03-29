@@ -1,9 +1,9 @@
 using System;
 using NServiceBus;
 
-namespace Sales.Contracts
+namespace Sales.Features.ReadyToShip
 {
-    public class ReadyToShipOrder : ICommand
+    public class ReadyToShipOrderCommand: ICommand
     {
         public Guid OrderId { get; set; }
     }

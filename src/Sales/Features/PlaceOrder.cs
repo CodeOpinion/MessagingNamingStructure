@@ -4,6 +4,7 @@ using Billing.Contracts;
 using Microsoft.AspNetCore.Mvc;
 using NServiceBus;
 using Sales.Contracts;
+using Sales.Features.ReadyToShip;
 using Shipping.Contracts;
 
 namespace Sales
@@ -20,7 +21,7 @@ namespace Sales
         [HttpPost("/sales/orders/{orderId:Guid}")]
         public async Task<IActionResult> Action([FromRoute] Guid orderId)
         {
-            await _messageSession.Send(new PlaceOrder
+            await _messageSession.Send(new PlaceOrderCommand
             {
                 OrderId = orderId
             });
@@ -29,7 +30,12 @@ namespace Sales
         }
     }
 
-    public class PlaceOrderHandler : IHandleMessages<PlaceOrder>
+    public class PlaceOrderCommand : ICommand
+    {
+        public Guid OrderId { get; set; }
+    }
+
+    public class PlaceOrderHandler : IHandleMessages<PlaceOrderCommand>
     {
         private readonly SalesDbContext _dbContext;
 
@@ -38,7 +44,7 @@ namespace Sales
             _dbContext = dbContext;
         }
 
-        public async Task Handle(PlaceOrder message, IMessageHandlerContext context)
+        public async Task Handle(PlaceOrderCommand message, IMessageHandlerContext context)
         {
             await _dbContext.Orders.AddAsync(new Order
             {
@@ -99,7 +105,7 @@ namespace Sales
 
         public async Task Handle(ShippingLabelCreated message, IMessageHandlerContext context)
         {
-            await context.SendLocal(new ReadyToShipOrder
+            await context.SendLocal(new ReadyToShipOrderCommand
             {
                 OrderId = Data.OrderId
             });
@@ -123,7 +129,7 @@ namespace Sales
 
         public async Task Handle(OrderRefunded message, IMessageHandlerContext context)
         {
-            await context.SendLocal(new CancelOrder
+            await context.SendLocal(new CancelOrder.Command()
             {
                 OrderId = message.OrderId
             });

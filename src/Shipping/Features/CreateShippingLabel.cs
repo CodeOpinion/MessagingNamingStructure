@@ -7,9 +7,7 @@ using Shipping.Contracts;
 
 namespace Shipping
 {
-    public class CreateShippingLabelHandler :
-        //IHandleMessages<OrderBilled>,
-        IHandleMessages<CreateShippingLabel>
+    public class CreateShippingLabelHandler : IHandleMessages<CreateShippingLabel>
     {
         private readonly ShippingDbContext _dbContext;
 
@@ -46,13 +44,6 @@ namespace Shipping
             {
                 created.OrderId = message.OrderId;
             });
-
-            /*
-            await context.Publish<Backordered>(backordered =>
-            {
-                backordered.OrderId = message.OrderId;
-            });
-            */
         }
     }
 
@@ -63,7 +54,8 @@ namespace Shipping
         public bool IsOrderBilled { get; set; }
     }
 
-    public class CreateShippingLabelSaga : Saga<CreateShippingLabelSagaData>,
+    public class CreateShippingLabelSaga :
+        Saga<CreateShippingLabelSagaData>,
         IAmStartedByMessages<OrderPlaced>,
         IAmStartedByMessages<OrderBilled>
     {
@@ -89,7 +81,7 @@ namespace Shipping
         {
             if (Data.IsOrderPlaced && Data.IsOrderBilled)
             {
-                await context.SendLocal(new CreateShippingLabel() { OrderId = Data.OrderId });
+                await context.SendLocal(new CreateShippingLabel { OrderId = Data.OrderId });
                 MarkAsComplete();
             }
         }
