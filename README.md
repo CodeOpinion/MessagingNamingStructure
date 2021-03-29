@@ -1,2 +1,2 @@
-MessagingNamingStructure
+Messaging Naming & Structure
 ===============
