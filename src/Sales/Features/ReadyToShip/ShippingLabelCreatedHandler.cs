@@ -2,7 +2,7 @@ using System.Threading.Tasks;
 using NServiceBus;
 using Shipping.Contracts;
 
-namespace Sales.Features.ReadyToShip
+namespace Sales.Features
 {
     public class ShippingLabelCreatedHandler : IHandleMessages<ShippingLabelCreatedEvent>
     {

@@ -3,7 +3,7 @@ using Billing.Contracts;
 using NServiceBus;
 using Sales.Contracts;
 
-namespace Billing
+namespace Billing.Features
 {
     public class BillOrder : IHandleMessages<OrderPlaced>
     {

@@ -5,7 +5,7 @@ using NServiceBus;
 using Sales.Contracts;
 using Shipping.Contracts;
 
-namespace Shipping
+namespace Shipping.Features
 {
     public class CreateShippingLabelHandler : IHandleMessages<CreateShippingLabel>
     {

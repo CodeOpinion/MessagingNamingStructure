@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using NServiceBus;
 using Sales.Contracts;
 
-namespace Shipping
+namespace Shipping.Features
 {
     public static class CancelShippingLabel
     {

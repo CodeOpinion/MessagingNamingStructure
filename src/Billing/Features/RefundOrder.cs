@@ -2,7 +2,7 @@ using System.Threading.Tasks;
 using Billing.Contracts;
 using NServiceBus;
 
-namespace Billing
+namespace Billing.Features
 {
     public class RefundOrderHandler : IHandleMessages<RefundOrder>
     {

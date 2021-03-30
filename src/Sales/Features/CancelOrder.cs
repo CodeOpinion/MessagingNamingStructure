@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using NServiceBus;
 using Sales.Contracts;
 
-namespace Sales
+namespace Sales.Features
 {
     public static class CancelOrder
     {

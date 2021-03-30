@@ -2,7 +2,7 @@ using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using NServiceBus;
 
-namespace Sales.Features.ReadyToShip
+namespace Sales.Features
 {
     public class ReadyToShipOrderHandler : IHandleMessages<ReadyToShipOrderCommand>
     {

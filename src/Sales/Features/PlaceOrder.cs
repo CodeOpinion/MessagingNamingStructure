@@ -4,10 +4,9 @@ using Billing.Contracts;
 using Microsoft.AspNetCore.Mvc;
 using NServiceBus;
 using Sales.Contracts;
-using Sales.Features.ReadyToShip;
 using Shipping.Contracts;
 
-namespace Sales
+namespace Sales.Features
 {
     public class PlaceOrderController : Controller
     {
@@ -26,7 +25,7 @@ namespace Sales
                 OrderId = orderId
             });
 
-            return NoContent();
+            return Accepted();
         }
     }
 
